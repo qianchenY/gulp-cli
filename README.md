@@ -49,7 +49,7 @@ npm install
 ## 目录结构
 
 ```text
-ouna/
+project/
 ├─ src/                源文件目录
 │  ├─ include/         EJS include 片段
 │  ├─ css/             SCSS / CSS 源文件
