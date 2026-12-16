@@ -26,7 +26,10 @@ $color: #333;
 }
 
 @function get_clamp($num, $min: 40, $media: 1920) {
-	@return clamp(math.min($num, $min) + 0px, get_vw($num, $media), $num + 0px);
+	$lo: math.min($num, $min) + 0px;
+	$pref: get_vw($num, $media);
+	$hi: $num + 0px;
+	@return clamp($lo, $pref, $hi);
 }
 
 // 公共混合宏 (Mixin)
