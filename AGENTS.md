@@ -63,6 +63,53 @@ src/
 
 ***
 
+### 模块内部命名规范
+
+#### 1. 模块内部元素
+
+- 默认使用 `box-` 前缀，如 `box-hd`、`box-title`、`box-desc`、`box-wp`、`box-slide`、`box-btn`。
+- 可根据业务语义替换 `box`，同一层级保持命名一致，优先沿用当前模块已有的命名习惯。
+
+#### 2. 重复列表项
+
+- 列表项采用 `xxx-item` 命名，默认使用 `box-item`，也可使用 `history-item`、`news-item` 等。
+- 列表项内部的业务元素统一使用 `item-` 前缀，包括更深层的子元素，如 `item-title`、`item-desc`、`item-time`。
+- 图文布局中的图片容器默认使用 `item-pic`，文字容器默认使用 `item-text`。
+- 第三方组件保留原有功能类名，同时追加符合项目规范的业务类名，如 `swiper-slide history-item`。
+
+#### 3. 标签使用
+
+- 保留页面已有标题标签。新增代码禁止使用 `h1` 至 `h6`，标题使用 `p` 或 `div`，模块标题和名称统一使用 `p`。
+- 优先复用公共样式类，可与业务类名组合使用，如 `item-desc m-desc`。
+
+**✅ 正确示例**
+
+```html
+<div class="box-item">
+    <div class="item-pic">
+        <img class="j-lazy" data-original="" alt="">
+    </div>
+    <div class="item-text">
+        <p class="item-title"></p>
+        <div class="item-desc m-desc"></div>
+    </div>
+</div>
+```
+
+**❌ 错误示例**
+
+```html
+<div class="box-item">
+    <div class="news-pic"></div>
+    <div class="news-text">
+        <h3 class="news-title"></h3>
+        <div class="news-desc"></div>
+    </div>
+</div>
+```
+
+***
+
 ### 公共工具类 (`c-` 前缀)
 
 `c-` = common/util，不与任何业务模块绑定，可全局复用。
@@ -734,6 +781,11 @@ HTML 类名与 CSS 一一对应（`i=1` → `list-item1`），不依赖选择器
 开发完成后检查以下事项：
 
 - [ ] 所有类名遵循 `g-`、`m-`、`c-`、`j-`、`icon-` 命名规范
+- [ ] 模块内部命名符合层级命名规范
+- [ ] 重复列表项采用 `xxx-item` 命名
+- [ ] 列表项内部业务元素采用 `item-` 前缀，图文容器默认使用 `item-pic` 和 `item-text`
+- [ ] 新增代码未使用 `h1` 至 `h6` 标签
+- [ ] 优先复用项目已有公共样式
 - [ ] JS 钩子使用 `j-` 前缀
 - [ ] 模块使用 `.f-box` 安全范围容器或在该容器内布局
 - [ ] 在生成整个页面时，使用 `c-` 工具类处理通用间距、背景等，避免重复写样式
@@ -745,7 +797,7 @@ HTML 类名与 CSS 一一对应（`i=1` → `list-item1`），不依赖选择器
 - [ ] 响应式调整时所有断点的 `font-size` 和 `line-height` 使用偶数值（无 15, 17, 19, 21 等奇数值）
 - [ ] 宽度使用 `get_w()` 函数，无硬编码 px/%
 - [ ] Flex 布局使用 `flex-start` 而非 `space-between`（除非是一行两列布局）
-- [ ] 图片使用 `width:100%; height:auto` 自适应，不设置固定高度
+- [ ] 图片使用 `width:100%; height:auto` 自适应，不设置固定高度，图片多大就多大，不压缩、拉伸或裁剪
 - [ ] 箭头、联系方式、社交媒体等使用字体图标，不使用 svg 图标
 - [ ] `column-gap` 使用 `get_w()` 函数或百分比，`row-gap` 使用固定 px
 
