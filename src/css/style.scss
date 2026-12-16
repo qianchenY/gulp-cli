@@ -51,7 +51,7 @@ body {
 @media only screen and (min-device-width: 768px) and (max-device-width: 1024px){body{-webkit-text-size-adjust:100%}}
 
 a {
-    color: #333;
+    color: inherit;
     text-decoration: none;
     outline: none;
     tap-highlight-color: transparent;
@@ -124,6 +124,10 @@ em,i{
 
     
 /* .c-xx start */
+.c-pt100{
+    padding-top: get_clamp(100);
+}
+
 .c-cb{
     clear: both;
 }

@@ -25,6 +25,10 @@ $color: #333;
 	@return calc($size * var(--unit));
 }
 
+@function get_clamp($num, $min: 40, $media: 1920) {
+	@return clamp(math.min($num, $min) + 0px, get_vw($num, $media), $num + 0px);
+}
+
 // 公共混合宏 (Mixin)
 @mixin float($value: left){
     float: $value;
