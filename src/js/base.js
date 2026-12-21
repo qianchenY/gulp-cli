@@ -1,7 +1,6 @@
 $(function(){
     // .m-kf start
     $(".m-kf .kf-item2").click(function(e){
-        e.preventDefault();
 
         var _this = $(this),
             $img = _this.find(".kf-wx");
